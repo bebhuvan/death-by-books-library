@@ -68,7 +68,10 @@ if [ "${1:-}" != --keep ]; then
     if ! git diff --cached --quiet; then
         git -c user.name="Death by Books" -c user.email="21128847+bebhuvan@users.noreply.github.com" commit --quiet --message "Sign the library"
     fi
-    git push --quiet origin HEAD:main
+    # GitHub's own tool, if it is signed in, knows the password that git would ask for.
+    login=()
+    if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then login=(-c credential.helper= -c "credential.helper=!gh auth git-credential"); fi
+    git ${login[@]+"${login[@]}"} push --quiet origin HEAD:main || stop "it is signed, but it did not reach GitHub. Run this again."
     echo "Sent. It is online in a few minutes."
 fi
 echo "The public half of your key, which is safe to share:"
