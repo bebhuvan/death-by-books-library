@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Signs the library with a key that only its owner has, so that the app takes books from nobody else, and puts it online.
+# Signs the library with a key that only its owner has, so that the app takes books from nobody else, and sends it to GitHub.
 #
-#   ./sign.sh          signs whatever is new, and puts it online
+#   ./sign.sh          signs whatever is new, and sends it
 #   ./sign.sh --keep   signs it, and sends nothing
 #
 # The key is made the first time, in ~/death-by-books-library-key.pem. Keep a copy of that file somewhere safe and show
@@ -16,7 +16,7 @@ if [ "${1:-}" != --keep ]; then
     [ -z "$(git status --porcelain --untracked-files=no)" ] || stop "some files here were changed. Run: git status"
     git fetch --quiet origin
     git merge --quiet --ff-only origin/main
-    # A new library waits in `next`, because what is in `main` is online.
+    # A new library waits in `next`, because `main` holds only what is signed.
     if git rev-parse --quiet --verify origin/next >/dev/null; then git merge --quiet --ff-only origin/next; fi
 fi
 
@@ -72,7 +72,7 @@ if [ "${1:-}" != --keep ]; then
     login=()
     if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then login=(-c credential.helper= -c "credential.helper=!gh auth git-credential"); fi
     git ${login[@]+"${login[@]}"} push --quiet origin HEAD:main || stop "it is signed, but it did not reach GitHub. Run this again."
-    echo "Sent. It is online in a few minutes."
+    echo "Sent to GitHub. It goes online with send.sh."
 fi
 echo "The public half of your key, which is safe to share:"
 cat public-key.txt
