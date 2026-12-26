@@ -1,0 +1,30 @@
+name: A problem in a book
+description: A missing word, a picture that doesn't show, a chapter out of place, or a wrong title.
+title: "Book: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Anyone can read what you write here, and it shows your GitHub name.** Please leave out AI keys, your private notes and anything personal.
+  - type: input
+    id: book
+    attributes:
+      label: Which book is it?
+      description: The title and the author.
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Where in the book?
+      description: The chapter, or a few words from the page, so that we can find the place.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: If you know what it should say, tell us that too.
+    validations:
+      required: true

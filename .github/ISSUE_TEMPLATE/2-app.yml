@@ -1,0 +1,36 @@
+name: A problem in an app
+description: Something in Death by Books breaks, looks wrong or is hard to use.
+title: "App: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Anyone can read what you write here, and it shows your GitHub name.** Please leave out AI keys, your private notes and anything personal. Look over a screenshot before you add it, since it can show those too.
+
+        If the AI gave a bad answer, press Report beside that answer in the app instead. That report is private.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Where do you read?
+      options:
+        - Android
+        - Windows
+        - Mac
+        - Linux
+        - In a web browser
+        - iPhone or iPad
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Tell us what you did, what you expected, and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Which device is it, and which version of the app?
+      description: For example, Pixel 8, Android 16, version 1.0. Leave it empty if you don't know.

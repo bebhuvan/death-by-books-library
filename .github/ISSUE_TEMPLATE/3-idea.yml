@@ -1,0 +1,21 @@
+name: An idea
+description: A book you miss, or something the app could do.
+title: "Idea: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Anyone can read what you write here, and it shows your GitHub name.** Please leave out AI keys, your private notes and anything personal.
+
+        The books come from [Standard Ebooks](https://standardebooks.org) and [Project Gutenberg](https://www.gutenberg.org), so we can add a book only if one of them has it.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is your idea?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you do?
